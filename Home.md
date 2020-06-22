@@ -1,34 +1,41 @@
-# Copy Commons
-[![Latest version](https://maven-badges.herokuapp.com/maven-central/org.bytemechanics/copy-commons/badge.svg)](https://maven-badges.herokuapp.com/maven-central/org.bytemechanics/copy-commons/badge.svg)
-[![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=org.bytemechanics%3Acopy-commons&metric=alert_status)](https://sonarcloud.io/dashboard/index/org.bytemechanics%3Acopy-commons)
-[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=org.bytemechanics%3Acopy-commons&metric=coverage)](https://sonarcloud.io/dashboard/index/org.bytemechanics%3Acopy-commons)
+# Fluent Logger
+[![Latest version](https://maven-badges.herokuapp.com/maven-central/org.bytemechanics/fluent-logger/badge.svg)](https://maven-badges.herokuapp.com/maven-central/org.bytemechanics/fluent-logger/badge.svg)
+[![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=org.bytemechanics%3Afluent-logger&metric=alert_status)](https://sonarcloud.io/dashboard/index/org.bytemechanics%3Afluent-logger)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=org.bytemechanics%3Afluent-logger&metric=coverage)](https://sonarcloud.io/dashboard/index/org.bytemechanics%3Afluent-logger)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 
-Base project to copy sources to the other projects in order to have a single place to test sources and keep zero dependencies in libraries
+Simple logging abstraction with standard java logging system
 
 ## Motivation
-As bytemechanics libraries has the objective to create standalone and short libraries some classes are repackaged in order to have the source centralized but avoiding classpath collisions
+Simplify parameter replacement in logging messages in order to avoid message processing if logger is not enabled
 
 ## Quick start
-_**IMPORTANT NOTE: We strongly recommends to use as dependency only in final projects to avoid dependency hell when someone use your library/framework**_
-
+(Please read our [Javadoc](https://fluent-logger.bytemechanics.org/javadoc/index.html) for further information)
 1. First of all include the Jar file in your compile and execution classpath.
-
 **Maven**
 ```Maven
 	<dependency>
 		<groupId>org.bytemechanics</groupId>
-		<artifactId>copy-commons</artifactId>
+		<artifactId>fluent-logger</artifactId>
 		<version>X.X.X</version>
 	</dependency>
 ```
 **Graddle**
 ```Gradle
 dependencies {
-    compile 'org.bytemechanics:copy-commons:X.X.X'
+    compile 'org.bytemechanics:fluent-logger:X.X.X'
 }
 ```
-
-2. Use the library you prefer, to main reference please download and look in javadoc, we intend to keep it updated and explicative
-
+1. Get logger instance
+```Java
+package mypackage;
+import org.bytemechanics.fluentlogger.FluentLogger;
+public class MyClass{
+	private static final FluentLogger logger=FluentLogger.getLogger(MyClass.class);
+}
+```
+1. Write a log
+```Java
+logger.trace("myMessage {} with {}","param1",2,exception);
+```
 
