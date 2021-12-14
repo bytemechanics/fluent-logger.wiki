@@ -1,5 +1,5 @@
 # Issue
-Some times may be necessary to keep this logger façade but change the its implementation to add a new not-supported provider or to simply avoid migrate all project classes.
+Some times may be necessary to keep this logger façade but change the its implementation to add a new not-supported provider, disable the runtime discoverer, force another discoverer order or to simply avoid migrate all project classes.
 
 # Resolution
 1. Create a class that implements `org.bytemechanics.logger.internal.factory.LoggerFactoryAdapter`
