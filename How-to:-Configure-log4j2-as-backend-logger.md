@@ -1,5 +1,5 @@
 # Issue
-In order to configure log4j2 as underlaying logger just add the log4j2 dependencies
+In order to configure log4j2 as underlying logger just add the log4j2 dependencies
 
 # Resolution
 1. Add fluent-logger dependency
